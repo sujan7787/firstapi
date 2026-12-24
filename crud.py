@@ -45,8 +45,8 @@ class Book(BaseModel):
 @app.post("/book")
 def create_book(book: Book):#Book is oydantic class which we have created to define the structure of the data we want to receive in the request body and it will be automatically converted to a Book object by FastAPI and we can use it in the function to get the values and use it in the response.
     new_book=book.model_dump()#we are converting the book object to a dictionary using model_dump() method and then we are appending it to the books list.
-    books.append(bew_book)
-    return {"message": "Book created successfully", "book": bew_book}
+    books.append(new_book)
+    return {"message": "Book created successfully", "book": new_book}
 #we are returning a message and the book that we have created in the response.
 
 
